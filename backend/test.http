@@ -1,0 +1,17 @@
+### Upload PDF (WORKING)
+POST http://localhost:5000/api/pdf/upload
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NGJkZjMzOGFlNGEyMzVkNDE1MzAyMyIsImlhdCI6MTc2NjY0NTAyMCwiZXhwIjoxNzY3MjQ5ODIwfQ.nSWK-1sebNQmTT89rUQxKW2ipUbpCm95FqSmTezUEig
+
+--boundary
+Content-Disposition: form-data; name="pdf"; filename="sample.pdf"
+Content-Type: application/pdf
+
+< ./sample.pdf
+--boundary--
+
+
+
+
+
+
+

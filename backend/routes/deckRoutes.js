@@ -1,0 +1,10 @@
+import express from "express";
+import { createDeck, getDecks } from "../controllers/deckController.js";
+import authMiddleware from "../middleware/authMiddleware.js";
+
+const router = express.Router();
+
+router.post("/", authMiddleware, createDeck);
+router.get("/", authMiddleware, getDecks);
+
+export default router;
