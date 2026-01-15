@@ -1,26 +1,49 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import OpenAI from "openai";
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
 
 export async function generateFlashcards(text) {
-  const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const response = await openai.chat.completions.create({
+    model: "gpt-4o-mini",
+    messages: [
+      {
+        role: "system",
+        content:
+          "You are an API that outputs ONLY valid JSON. No markdown. No explanation.",
+      },
+      {
+        role: "user",
+        content: `
+Create flashcards from the text below.
 
-  const prompt = `
-Generate 3 flashcards from the text below.
-Return JSON only in this format:
-[
-  { "question": "...", "answer": "..." }
-]
+Rules:
+- Output ONLY JSON
+- Strict JSON array
+- Each item: { "question": "", "answer": "" }
 
-TEXT:
+Text:
 ${text}
-`;
+        `,
+      },
+    ],
+  });
 
-  const result = await model.generateContent(prompt);
-  const response = result.response.text();
-
-  return JSON.parse(response);
+  return JSON.parse(response.choices[0].message.content);
 }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

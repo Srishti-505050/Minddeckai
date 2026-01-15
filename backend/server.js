@@ -1,6 +1,6 @@
+import "./config/env.js";
 import express from "express";
 import mongoose from "mongoose";
-import dotenv from "dotenv";
 import cors from "cors";
 
 import authRoutes from "./routes/authRoutes.js";
@@ -8,8 +8,7 @@ import dashboardRoutes from "./routes/dashboardRoutes.js";
 import deckRoutes from "./routes/deckRoutes.js";
 import flashcardRoutes from "./routes/flashcardRoutes.js";
 import pdfRoutes from "./routes/pdfRoutes.js";
-dotenv.config();
-console.log("Gemini Key Loaded:", !!process.env.GEMINI_API_KEY);
+
 
 
 
