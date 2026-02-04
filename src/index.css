@@ -1,8 +1,0 @@
-@import "tailwindcss";
-
-/* full screen fix */
-html, body, #root {
-  height: 100%;
-}
-
-
