@@ -1,13 +1,17 @@
 import express from "express";
-import {
-  createFlashcard,
-  getFlashcards,
-} from "../controllers/flashcardController.js";
 import authMiddleware from "../middleware/authMiddleware.js";
+import {
+  getMyFlashcards,
+  getFlashcardsByDeck,
+} from "../controllers/flashcardController.js";
 
 const router = express.Router();
 
-router.post("/", authMiddleware, createFlashcard);
-router.get("/:deckId", authMiddleware, getFlashcards);
+router.get("/my", authMiddleware, getMyFlashcards);
+router.get("/:deckId", authMiddleware, getFlashcardsByDeck);
 
 export default router;
+
+
+
+

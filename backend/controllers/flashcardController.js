@@ -1,30 +1,46 @@
-import Flashcard from "../models/Flashcard.js";
+import mongoose from "mongoose";
+import FlashcardSet from "../models/FlashcardSet.js";
 
-export const createFlashcard = async (req, res) => {
+/**
+ * GET flashcards of a specific deck
+ */
+export const getFlashcardsByDeck = async (req, res) => {
   try {
-    const { deckId, question, answer } = req.body;
+    const { deckId } = req.params;
 
-    if (!deckId || !question || !answer) {
-      return res.status(400).json({ message: "All fields required" });
-    }
-
-    const card = await Flashcard.create({
-      deck: deckId,
-      question,
-      answer,
+    const deck = await FlashcardSet.findOne({
+      _id: deckId,
+      userId: new mongoose.Types.ObjectId(req.user.id),
     });
 
-    res.status(201).json(card);
-  } catch (error) {
-    res.status(500).json({ message: "Server error" });
+    if (!deck) {
+      return res.status(404).json({ message: "Deck not found" });
+    }
+
+    res.json(deck.flashcards);
+  } catch (err) {
+    console.error("Get flashcards error:", err);
+    res.status(500).json({ message: "Failed to fetch flashcards" });
   }
 };
 
-export const getFlashcards = async (req, res) => {
+/**
+ * GET all flashcard sets of logged-in user
+ */
+export const getMyFlashcards = async (req, res) => {
   try {
-    const cards = await Flashcard.find({ deck: req.params.deckId });
-    res.json(cards);
-  } catch (error) {
-    res.status(500).json({ message: "Server error" });
+    const sets = await FlashcardSet.find({
+      userId: req.user.id,
+    }).sort({ createdAt: -1 });
+
+    res.json(sets);
+  } catch (err) {
+    console.error("Get my flashcards error:", err);
+    res.status(500).json({ message: "Failed to fetch flashcards" });
   }
 };
+
+
+
+
+

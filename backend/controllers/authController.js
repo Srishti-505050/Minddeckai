@@ -6,8 +6,9 @@ import jwt from "jsonwebtoken";
 export const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
-
-    const existingUser = await User.findOne({ email });
+    const cleanEmail=email.trim().toLowerCase();
+    console.log("register");
+    const existingUser = await User.findOne({ email:cleanEmail });
     if (existingUser) {
       return res.status(400).json({ message: "User already exists" });
     }
@@ -16,9 +17,10 @@ export const registerUser = async (req, res) => {
 
     const user = await User.create({
       name,
-      email,
+      email:cleanEmail,
       password: hashedPassword,
     });
+    console.log(user);
 
     const token = jwt.sign(
       { id: user._id },
@@ -34,9 +36,11 @@ export const registerUser = async (req, res) => {
 
 /* ================= LOGIN ================= */
 export const loginUser = async (req, res) => {
+  console.log("LOGIN HIT");
   try {
     const { email, password } = req.body;
-
+    console.log("in login");
+    // const cleanEmail=email.trim().toLowerCase();
     const user = await User.findOne({ email });
     if (!user) {
       return res.status(400).json({ message: "User not found" });
