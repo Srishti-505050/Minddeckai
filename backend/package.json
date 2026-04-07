@@ -12,6 +12,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@google/genai": "^1.46.0",
     "@google/generative-ai": "^0.24.1",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
@@ -22,7 +23,9 @@
     "multer": "^2.0.2",
     "openai": "^6.16.0",
     "pdf-parse": "^1.1.1",
-    "pdfjs-dist": "^5.4.624"
+    "pdf-poppler": "^0.2.3",
+    "pdfjs-dist": "^5.4.624",
+    "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.11"

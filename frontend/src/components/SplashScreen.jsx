@@ -40,7 +40,7 @@ export default function SplashScreen() {
     </div>
   );
 }
-
+9
 
 /* ADD THIS IN index.css */
 

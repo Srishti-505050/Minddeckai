@@ -27,3 +27,19 @@ export const getDecks = async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 };
+
+export const getDeckById = async (req, res) => {
+  try {
+    const { deckId } = req.params;
+    const deck = await Deck.findOne({ _id: deckId, user: req.user._id });
+
+    if (!deck) {
+      return res.status(404).json({ message: "Deck not found" });
+    }
+
+    res.json(deck);
+  } catch (error) {
+    console.error("Get deck by ID error:", error);
+    res.status(500).json({ message: "Server error" });
+  }
+};

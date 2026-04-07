@@ -7,6 +7,9 @@ import Signin from "./pages/Signin";
 import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
+import StudyOptions from "./pages/StudyOptions";
+import FlashcardsPage from "./pages/FlashcardsPage";
+import Summary from "./pages/Summary";
 
 function App() {
   const [showSplash, setShowSplash] = useState(true);
@@ -33,6 +36,9 @@ function App() {
       <Route path="/dashboard" element={ <ProtectedRoute>
       <Dashboard />
     </ProtectedRoute>} />
+    <Route path="/study" element={<StudyOptions/>}/>
+    <Route path="/flashcards" element={<FlashcardsPage/>}/>
+    <Route path="/summary/:deckId" element={<Summary/>}/>
     </Routes>
   );
 }
